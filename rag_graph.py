@@ -584,8 +584,8 @@ async def generate_answer(state: RAGState):
             )
         else:
             answer = f"**Claim Verification Result**\n\n> {query}\n\n**Verdict:** {verdict}" 
-
-    # ── ROUTE: direct_answer ────────────────────────────────────────
+    
+    # ── ROUTE: direct_answer ────────────────────────────────────────  
     else:
         response =await get_kimi_llm(state).ainvoke([
             {"role": "system", "content": "Answer using your general knowledge. Be concise."},
@@ -606,7 +606,6 @@ async def generate_answer(state: RAGState):
     }
 
 graph = StateGraph(RAGState)
-
 graph.add_node("router",router)
 graph.add_node("verify_claim",verify_claim)
 graph.add_node("generate_answer",generate_answer)
