@@ -411,7 +411,7 @@ npm run dev
 
 ## Author
 
-**Soham Ghag**
+**Faizan khan**
 
 v2 rebuilt as a production-oriented RAG system using:
 
